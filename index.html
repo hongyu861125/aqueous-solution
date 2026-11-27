@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>食鹽溶解了，重量會變嗎？</title>
+<style>
+:root{--bg:#eef3f6;--ink:#1d2b36;--card:#fff;--muted:#5a6b78;--accent:#e2703a;--table:#d9cfc1;--lcd:#b9c9a8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#16202a;--ink:#e8eef2;--card:#223140;--muted:#9fb1bd;--table:#4a4238}}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:hidden}
+h1{font-size:1.25rem;margin:12px 14px 4px}
+#msg{margin:4px 14px 8px;padding:9px 12px;background:var(--card);border-left:5px solid var(--accent);border-radius:6px;font-size:.98rem;line-height:1.5}
+#wrap{margin:0 auto;position:relative;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:720px;height:540px;transform-origin:0 0;touch-action:none;user-select:none;-webkit-user-select:none;background:linear-gradient(var(--bg) 0 360px,var(--table) 360px);border-radius:10px}
+.abs{position:absolute}
+#body{left:170px;top:440px;width:380px;height:84px;background:linear-gradient(#dfe3e6,#aeb6bb);border-radius:18px 18px 28px 28px;box-shadow:0 4px 0 #858d92}
+#pan{left:210px;top:402px;width:300px;height:60px;border-radius:50%;background:radial-gradient(#e9edef,#b4bcc1);box-shadow:0 3px 0 #8a9297}
+#lcd{left:195px;top:468px;width:170px;height:42px;background:var(--lcd);border:3px solid #6c7468;border-radius:6px;font:700 28px/36px ui-monospace,Menlo,monospace;text-align:right;padding-right:8px;box-sizing:border-box;color:#1f2a1b}
+#lcd small{font-size:14px}
+.btn{cursor:pointer;border:0;border-radius:8px;padding:8px 12px;font:600 14px inherit;font-family:inherit;background:var(--accent);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.alt{background:#4d6475}
+#tare{left:385px;top:474px}
+#pour{left:14px;top:14px}
+#rec{left:210px;top:58px}
+#restart{left:14px;top:58px;background:#4d6475}
+.item{cursor:grab}
+#beaker{left:40px;top:380px;width:110px;height:120px;border:3px solid #8fb2c4;border-top:0;border-radius:0 0 14px 14px;background:rgba(190,225,240,.2);box-sizing:border-box}
+#water{position:absolute;left:0;right:0;bottom:0;height:0;background:rgba(110,175,215,.5);transition:height .6s}
+#grains{position:absolute;left:12px;right:12px;bottom:4px;height:14px;opacity:0;background:radial-gradient(circle,#fff 0 2px,transparent 3px) 0 0/9px 7px}
+#blab{position:absolute;left:0;right:0;top:44px;text-align:center;font-size:12px;color:var(--muted)}
+#paper{left:570px;top:450px;width:110px;height:50px;background:#eab7c9;border:1px solid #c98aa3;transform:skewX(-8deg)}
+#pile{position:absolute;left:18px;top:6px;width:70px;height:36px;background:radial-gradient(circle,#fff 0 2.5px,#8e9aa3 3px,transparent 3.8px) 0 0/8px 7px;border-radius:50%;opacity:1}
+#spoon{left:620px;top:120px;width:42px;height:64px;box-sizing:border-box;padding:0;font-size:48px;line-height:1;z-index:12;display:flex;align-items:center;justify-content:center;transform:rotate(-45deg);transform-origin:center;transition:left .25s,top .25s;touch-action:none;cursor:grab}
+#spoon.drag{transition:none;cursor:grabbing}
+#spoon.stirring{animation:spoonStir .22s ease-in-out infinite alternate}
+@keyframes spoonStir{from{transform:rotate(-57deg)}to{transform:rotate(-33deg)}}
+#sdot{position:absolute;left:4px;top:-2px;font-size:20px;display:none}
+#prog{left:40px;top:340px;width:110px;height:8px;background:rgba(0,0,0,.15);border-radius:4px;display:none}
+#prog i{display:block;height:100%;width:0;background:#3aa76d;border-radius:4px}
+#side{left:560px;top:14px;width:150px}
+#tbl{font-size:13px;line-height:1.7;background:var(--card);border-radius:8px;padding:8px 10px;position:absolute;left:520px;top:200px;width:190px}
+#pred{position:absolute;inset:0;background:rgba(15,25,35,.72);display:flex;align-items:center;justify-content:center;z-index:20}
+#pred .box{background:var(--card);border-radius:14px;padding:20px;width:440px;max-width:92%;text-align:center}
+#pred .box p{margin:6px 0 14px;line-height:1.6}
+#pred .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#res{line-height:1.7;text-align:left;font-size:15px}
+.good{color:#2f9b5e;font-weight:700}.bad{color:#d0453a;font-weight:700}
+</style>
+</head>
+<body>
+<h1>⚖️ 食鹽溶解了，重量會改變嗎？</h1>
+<div id="msg"></div>
+<div id="wrap"><div id="stage">
+  <button class="btn abs" id="pour">💧 量筒 30 毫升水倒入燒杯</button>
+  <button class="btn alt abs" id="rec">記錄</button>
+  <button class="btn abs" id="restart" type="button">↻ 重新實驗</button>
+  <div class="abs" id="body"></div><div class="abs" id="pan"></div>
+  <div class="abs" id="lcd"></div>
+  <button class="btn abs" id="tare">歸零</button>
+  <div id="tbl">實驗記錄<br>預測：<span id="tp">—</span><br>溶解前：<span id="tb">—</span><br>溶解後：<span id="ta">—</span></div>
+  <div class="abs item" id="beaker"><div id="water"></div><div id="grains"></div><div id="blab">燒杯</div></div>
+  <div class="abs" id="prog"><i></i></div>
+  <div class="abs item" id="paper"><div id="pile"></div></div>
+  <div class="abs item" id="spoon">🥄<span id="sdot">⚪</span></div>
+  <div id="pred"><div class="box">
+    <h2 style="margin:0 0 6px">先來預測！</h2>
+    <p>把食鹽倒進水裡攪拌到完全看不見之後，<br>「食鹽水和燒杯」的總重量會怎麼變？</p>
+    <div class="row"><button class="btn" data-p="變輕">變輕</button><button class="btn" data-p="不變">不變</button><button class="btn" data-p="變重">變重</button></div>
+  </div></div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const st=$('stage'),wrap=$('wrap');
+let k=1;
+function fit(){k=Math.min(1,(innerWidth-8)/720);st.style.transform='scale('+k+')';wrap.style.width=720*k+'px';wrap.style.height=540*k+'px'}
+addEventListener('resize',fit);fit();
+
+const initialState={step:0,pred:'',water:0,saltPaper:7,saltSpoon:0,saltBeaker:0,dissolve:0,zeroed:false,T:0,onB:false,onP:false,before:null,after:null};
+const S={...initialState};
+const drift=0.6, pan={x1:210,x2:510,y1:402,y2:462};
+const msgs=[
+ '先做出預測。',
+ '步驟 1：先在空秤上按「歸零」，倒入 30 毫升水。水和燒杯共 71 g，食鹽 7 g；只把燒杯放到秤盤上，食鹽紙留在桌面；電子秤計入食鹽本身 7 g、不計食鹽紙重量，再按「記錄」（總重 78 g）。',
+ '步驟 2：先將湯匙移到食鹽紙上，舀起全部 7 g 食鹽，拖到燒杯上倒入後，先放開湯匙。接著請重新按住湯匙，從燒杯內開始來回攪拌，直到食鹽完全溶解。倒鹽的動作不會自動算成攪拌。',
+ '步驟 3：湯匙放回原位，燒杯和空食鹽紙都放在秤盤上，按「記錄」測量溶解後的總重量（應為 78 g）。',
+ ''];
+function say(t){$('msg').textContent=t}
+function total(){
+ // 秤盤只放燒杯；食鹽紙留在桌面，不計入重量。
+ // 食鹽仍在紙上時，計入食鹽本身 7 g；倒入燒杯後則計入燒杯內的鹽。
+ if(!S.onB)return 0;
+ return 41+S.water+S.saltPaper+S.saltBeaker;
+}
+function lcd(){const v=total()+drift-S.T;$('lcd').innerHTML=v.toFixed(1)+' <small>g</small>'}
+function paintSalt(){
+ $('pile').style.opacity=S.saltPaper>0?(0.35+S.saltPaper/7*.65):0;
+ $('grains').style.opacity=S.saltBeaker>0?Math.max(0,1-S.dissolve):0;
+ $('sdot').style.display=S.saltSpoon>0?'block':'none';
+ $('prog').style.display=(S.saltBeaker>0&&S.dissolve<1)?'block':'none';
+ $('prog').firstChild.style.width=S.dissolve*100+'%';
+ lcd();recBtn()}
+function recBtn(){
+ const b=$('rec');
+ // 先完成步驟狀態轉換，再更新按鈕，確保溶解完成後可立即記錄
+ if(S.step===2&&S.saltPaper===0&&S.saltSpoon===0&&S.dissolve>=1){
+  S.step=3;
+  say(msgs[3]);
+ }
+ if(S.step===1){b.textContent='記錄溶解前總重';b.disabled=false}
+ else if(S.step===3){b.textContent='記錄溶解後總重';b.disabled=false}
+ else{b.textContent='記錄';b.disabled=true}
+}
+function inPan(el){
+ const cx=el.offsetLeft+el.offsetWidth/2;
+ const bottom=el.offsetTop+el.offsetHeight;
+ // 以物品中心是否位於秤盤範圍內判斷，並放寬垂直容許範圍
+ return cx>=pan.x1&&cx<=pan.x2&&bottom>=pan.y1-35&&bottom<=pan.y2+35;
+}
+function settle(el){
+ if(inPan(el)){
+  // 兩件器材分開吸附在秤盤上，避免互相遮住
+  el.style.top=(432-el.offsetHeight)+'px';
+  el.style.left=(el.id==='beaker'?'235px':'375px');
+ }
+ S.onB=inPan($('beaker'));S.onP=false;paintSalt();
+}
+function pos(e){const r=st.getBoundingClientRect();return{x:(e.clientX-r.left)/k,y:(e.clientY-r.top)/k}}
+function hit(el,p,m=0){return p.x>el.offsetLeft-m&&p.x<el.offsetLeft+el.offsetWidth+m&&p.y>el.offsetTop-m&&p.y<el.offsetTop+el.offsetHeight+m}
+
+// drag beaker and paper
+['beaker','paper'].forEach(id=>{const el=$(id);
+ el.addEventListener('pointerdown',e=>{if(S.step===0)return;e.preventDefault();el.setPointerCapture(e.pointerId);
+  const p=pos(e),dx=p.x-el.offsetLeft,dy=p.y-el.offsetTop;el.style.zIndex=5;
+  const mv=ev=>{const q=pos(ev);el.style.left=Math.max(0,Math.min(720-el.offsetWidth,q.x-dx))+'px';el.style.top=Math.max(60,Math.min(540-el.offsetHeight,q.y-dy))+'px';
+   if(id==='beaker'){$('prog').style.left=el.style.left;$('prog').style.top=(el.offsetTop-40)+'px'}
+   S.onB=inPan($('beaker'));S.onP=false;lcd()};
+  const up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.style.zIndex=1;settle(el)};
+  el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up)})});
+
+// 湯匙：舀鹽、倒鹽、攪拌分成不同手勢
+const sp=$('spoon');
+let last=null;
+let stirGesture=false;
+
+sp.addEventListener('pointerdown',e=>{
+ if(S.step<1)return;
+ e.preventDefault();
+ sp.setPointerCapture(e.pointerId);
+ sp.classList.add('drag');
+ last=pos(e);
+
+ // 食鹽倒入後，湯匙會停在燒杯內；下一次重新按下湯匙就直接啟動攪拌
+ stirGesture=(S.saltSpoon===0 && S.saltBeaker>0 && S.dissolve<1);
+ if(stirGesture){sp.classList.add('stirring');say('開始攪拌！請讓湯匙在燒杯內左右來回移動。');}
+
+ const mv=ev=>{
+  const q=pos(ev);
+  sp.style.left=(q.x-14)+'px';
+  sp.style.top=(q.y-14)+'px';
+  const B=$('beaker'),P=$('paper');
+
+  // 舀起全部 7 g 食鹽
+  if(!stirGesture && S.saltSpoon===0 && S.saltPaper>0 && hit(P,q)){
+   S.saltSpoon=S.saltPaper;
+   S.saltPaper=0;
+   say('已舀起 7 g 食鹽，請將湯匙移到燒杯內倒入。');
+   paintSalt();
+  }
+  // 倒入食鹽：這個手勢只負責倒鹽，不會增加攪拌進度
+  else if(!stirGesture && S.saltSpoon>0 && hit(B,q) && S.water>0){
+   S.dissolve=0;
+   S.saltBeaker+=S.saltSpoon;
+   S.saltSpoon=0;
+   say('食鹽已倒入燒杯。請放開湯匙，再重新按住湯匙，在燒杯內左右來回攪拌。');
+   paintSalt();
+  }
+  // 只有從燒杯內重新按下後的拖曳，才會累積溶解進度
+  else if(stirGesture && S.saltSpoon===0 && S.saltBeaker>0 && S.dissolve<1){
+   // 不再用滑鼠座標是否落在燒杯框內作為必要條件，避免湯匙圖示偏移造成無法攪拌
+   const d=Math.hypot(q.x-last.x,q.y-last.y);
+   if(d>0){
+    S.dissolve=Math.min(1,S.dissolve+d/520);
+    paintSalt();
+    if(S.dissolve>=1) say('食鹽已完全溶解！可以進行溶解後的重量紀錄。');
+    else say('正在攪拌……繼續在燒杯內來回移動湯匙。');
+   }
+  }
+  last=q;
+ };
+
+ const up=()=>{
+  sp.removeEventListener('pointermove',mv);
+  sp.removeEventListener('pointerup',up);
+  sp.classList.remove('drag','stirring');
+  stirGesture=false;
+
+  // 舀鹽或倒鹽後，湯匙停在燒杯內，方便學生重新按住進行攪拌
+  if(S.saltSpoon>0){
+   sp.style.left='620px';sp.style.top='120px';
+   say('湯匙上還有食鹽，請把它倒進燒杯裡。');
+  }else if(S.saltBeaker>0 && S.dissolve<1){
+   // 倒鹽完成後，湯匙固定停在燒杯內，讓下一次按下可直接啟動攪拌
+   sp.style.left='72px';sp.style.top='405px';sp.style.zIndex=12;
+   say('湯匙已放在燒杯內。請重新按住湯匙，左右來回拖曳，觀察溶解進度。');
+  }else{
+   sp.style.left='620px';sp.style.top='120px';
+  }
+ };
+ sp.addEventListener('pointermove',mv);
+ sp.addEventListener('pointerup',up);
+});
+
+$('tare').onclick=()=>{
+ if(S.onB){
+  say('請先把燒杯從秤盤拿開，再按「歸零」。食鹽紙留在桌面即可。');
+  return;
+ }
+ S.T=drift;S.zeroed=true;lcd();
+ say('空秤已歸零，讀數是 0.0 g。接著倒入 30 毫升水，再把燒杯放上秤盤；食鹽紙留在桌面。');
+};
+$('pour').onclick=()=>{if(S.step<1||S.water)return;S.water=30;$('water').style.height='62px';$('pour').disabled=true;paintSalt()};
+$('rec').onclick=()=>{
+ // 按下記錄時重新檢查器材位置，避免拖曳後狀態沒有即時更新
+ S.onB=inPan($('beaker'));S.onP=false;
+ if(!S.zeroed){say('尚未歸零：請先確認秤盤是空的，再按「歸零」。食鹽紙留在桌面，不需要放上秤盤。');return}
+ if(Math.abs(S.T-drift)>0.01){say('歸零設定不正確：請拿開秤盤上的物品，再重新歸零。');return}
+ if(!S.water){say('請先按左上方「量筒 30 毫升水倒入燒杯」。');return}
+ if(!S.onB){say('請把燒杯拖到電子秤的圓形秤盤上；食鹽紙留在桌面，不需要秤重。');return}
+ const v=+(total()).toFixed(1);
+ if(S.step===1){
+  if(!S.water){say('還沒把 30 毫升水倒入燒杯。');return}
+  if(S.dissolve>0||S.saltSpoon>0){say('溶解前的重量要在開始攪拌之前記錄。');return}
+  S.before=v;$('tb').textContent=v.toFixed(1)+' g';S.step=2;say(msgs[2])}
+ else if(S.step===3){
+  S.after=v;$('ta').textContent=v.toFixed(1)+' g';S.step=4;finish()}
+ paintSalt()};
+function bindPrediction(){
+ document.querySelectorAll('#pred [data-p]').forEach(b=>b.onclick=()=>{
+  S.pred=b.dataset.p;$('tp').textContent=S.pred;$('pred').remove();S.step=1;say(msgs[1]);paintSalt()});
+}
+bindPrediction();
+
+function resetExperiment(){
+ Object.assign(S,initialState);
+ const result=$('pred');
+ if(result) result.remove();
+
+ // 將所有器材與數據恢復到初始狀態
+ $('beaker').style.left='40px';$('beaker').style.top='380px';$('beaker').style.zIndex=1;
+ $('paper').style.left='570px';$('paper').style.top='450px';$('paper').style.zIndex=1;
+ sp.style.left='620px';sp.style.top='120px';sp.classList.remove('drag','stirring');stirGesture=false;
+ $('water').style.height='0px';
+ $('pile').style.opacity=1;
+ $('grains').style.opacity=0;
+ $('prog').style.left='40px';$('prog').style.top='340px';$('prog').style.display='none';
+ $('pour').disabled=false;
+ $('tp').textContent='—';$('tb').textContent='—';$('ta').textContent='—';
+ $('lcd').innerHTML='0.0 <small>g</small>';
+ $('rec').textContent='記錄';$('rec').disabled=true;
+
+ const modal=document.createElement('div');
+ modal.id='pred';
+ modal.innerHTML='<div class="box"><h2 style="margin:0 0 6px">先來預測！</h2><p>把食鹽倒進水裡攪拌到完全看不見之後，<br>「食鹽水和燒杯」的總重量會怎麼變？</p><div class="row"><button class="btn" data-p="變輕">變輕</button><button class="btn" data-p="不變">不變</button><button class="btn" data-p="變重">變重</button></div></div>';
+ st.appendChild(modal);
+ bindPrediction();
+ say(msgs[0]);
+ paintSalt();
+}
+$('restart').onclick=resetExperiment;
+
+function finish(){
+ const same=Math.abs(S.after-S.before)<0.05,ok=(S.pred==='不變')===same;
+ say('實驗完成！');
+ const d=document.createElement('div');d.id='pred';
+ d.innerHTML='<div class="box"><div id="res"><b>溶解前總重：</b>'+S.before.toFixed(1)+' g<br><b>溶解後總重：</b>'+S.after.toFixed(1)+' g<br><b>你的預測：</b>'+S.pred+' → <span class="'+(ok?'good':'bad')+'">'+(ok?'預測正確！':'和結果不一樣')+'</span><br><br>食鹽溶解後看不見顆粒，但鹽並沒有消失。溶解前後的總重量<b>一樣</b>，而水溶液比原本的水<b>變重了</b>（多了鹽的重量）。</div><br><button class="btn" onclick="resetExperiment()">↻ 重新實驗</button></div>';
+ st.appendChild(d)}
+paintSalt();say(msgs[0]);
+</script>
+</body>
+</html>
